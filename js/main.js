@@ -40,10 +40,13 @@ if (!PHOTOS.length) {
     card.appendChild(img);
 
     if (caption) {
+      const overlay = document.createElement("div");
+      overlay.className = "photo-overlay";
       const cap = document.createElement("p");
       cap.className = "photo-caption";
       cap.textContent = caption;
-      card.appendChild(cap);
+      overlay.appendChild(cap);
+      card.appendChild(overlay);
     }
 
     card.addEventListener("click", () => openLightbox(img.src, caption));
