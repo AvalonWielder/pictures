@@ -6,15 +6,25 @@ const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
 
-function openLightbox(src, caption) {
-  lightboxImg.src = src;
+let currentIndex = -1;
+
+function showAt(index) {
+  if (!PHOTOS.length) return;
+  currentIndex = (index + PHOTOS.length) % PHOTOS.length;
+  const { file, caption } = PHOTOS[currentIndex];
+  lightboxImg.src = `photos/${file}`;
   lightboxCaption.textContent = caption || "";
+}
+
+function openLightbox(index) {
+  showAt(index);
   lightbox.classList.add("open");
 }
 
 function closeLightbox() {
   lightbox.classList.remove("open");
   lightboxImg.src = "";
+  currentIndex = -1;
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
@@ -22,7 +32,10 @@ lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) closeLightbox();
 });
 document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") showAt(currentIndex + 1);
+  if (e.key === "ArrowLeft") showAt(currentIndex - 1);
 });
 
 if (!PHOTOS.length) {
@@ -48,7 +61,7 @@ if (!PHOTOS.length) {
       card.appendChild(cap);
     }
 
-    card.addEventListener("click", () => openLightbox(img.src, caption));
+    card.addEventListener("click", () => openLightbox(index));
     gallery.appendChild(card);
   });
 }
