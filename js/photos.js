@@ -4,7 +4,6 @@
 // 2. Ajoute une ligne ci-dessous avec le nom du fichier et une légende (optionnelle)
 
 const PHOTOS = [
-  { file: "DSC02141.jpeg", caption: "" },
   { file: "20220904-_DSC4432.jpg", caption: "" },
   { file: "20220910-_DSC4520.jpg", caption: "" },
   { file: "20220910-_DSC4523.jpg", caption: "" },
