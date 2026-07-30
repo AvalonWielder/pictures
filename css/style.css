@@ -1,20 +1,20 @@
 :root {
-  --bg: #fdfdfc;
-  --text: #1c1c1a;
-  --muted: #8a8781;
-  --accent: #1c1c1a;
-  --border: #1c1c1a1f;
-  --overlay-bg: linear-gradient(0deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 55%);
+  --bg: #f8f6f1;
+  --text: #2b2a24;
+  --muted: #7c7768;
+  --accent: #8a7b4f;
+  --border: #2b2a2417;
+  --card-shadow: 0 1px 3px rgba(43, 42, 36, 0.06), 0 8px 24px rgba(43, 42, 36, 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111110;
-    --text: #f2f1ee;
-    --muted: #8f8c86;
-    --accent: #f2f1ee;
-    --border: #ffffff1f;
-    --overlay-bg: linear-gradient(0deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 55%);
+    --bg: #15171a;
+    --text: #eae7dd;
+    --muted: #9a9788;
+    --accent: #c3ab6f;
+    --border: #eae7dd17;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 12px 30px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -22,12 +22,12 @@
   box-sizing: border-box;
 }
 
-html, body {
-  margin: 0;
-  width: 100%;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -35,122 +35,105 @@ body {
 }
 
 .site-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 1.5rem 1.75rem;
-  border-bottom: 1px solid var(--border);
+  text-align: center;
+  padding: 5rem 1.5rem 3rem;
 }
 
 .logo {
-  font-family: "Inter", sans-serif;
-  font-weight: 500;
-  font-size: 1.15rem;
-  letter-spacing: 0.01em;
-}
-
-.logo em {
+  margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
   font-weight: 500;
-  margin-right: 0.15rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  letter-spacing: 0.02em;
+  color: var(--text);
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.logo-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--accent);
+  margin: 1.5rem auto 0;
+  opacity: 0.6;
 }
 
 main {
-  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
+  column-count: 3;
+  column-gap: 2.5rem;
 }
 
-@media (max-width: 900px) {
-  .gallery { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 980px) {
+  .gallery { column-count: 2; }
+  main { padding: 0 1.5rem 4rem; }
 }
 
-@media (max-width: 560px) {
-  .gallery { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  .gallery { column-count: 1; }
+  .site-header { padding: 3.5rem 1.25rem 2.5rem; }
 }
 
 .photo-card {
-  position: relative;
+  break-inside: avoid;
+  margin-bottom: 2.75rem;
   cursor: pointer;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
   opacity: 0;
-  animation: fade-in 0.6s ease forwards;
+  animation: reveal 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.photo-card figure {
+  margin: 0;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
 }
 
 .photo-card img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
 }
 
 .photo-card:hover img {
-  transform: scale(1.04);
-}
-
-.photo-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem;
-  background: var(--overlay-bg);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.photo-card:hover .photo-overlay {
-  opacity: 1;
+  transform: scale(1.025);
+  filter: saturate(1.06);
 }
 
 .photo-caption {
-  margin: 0;
-  color: #f2f1ee;
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  padding: 0.85rem 0.15rem 0;
+  line-height: 1.4;
 }
 
 .site-footer {
   text-align: center;
   color: var(--muted);
-  padding: 1.5rem 1rem;
-  font-size: 0.75rem;
+  padding: 2.5rem 1rem 3.5rem;
+  font-size: 0.78rem;
   letter-spacing: 0.04em;
   border-top: 1px solid var(--border);
+  margin: 0 2rem;
 }
 
 .empty-state {
-  grid-column: 1 / -1;
+  column-span: all;
   text-align: center;
   color: var(--muted);
-  padding: 5rem 1rem;
+  padding: 6rem 1rem;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-style: italic;
 }
 
 /* Lightbox */
@@ -158,7 +141,7 @@ main {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(10, 10, 9, 0.96);
+  background: rgba(15, 15, 13, 0.96);
   z-index: 100;
   align-items: center;
   justify-content: center;
@@ -168,7 +151,7 @@ main {
 
 .lightbox.open {
   display: flex;
-  animation: fade-in-lightbox 0.25s ease;
+  animation: fade-in-lightbox 0.3s ease;
 }
 
 @keyframes fade-in-lightbox {
@@ -177,29 +160,30 @@ main {
 }
 
 .lightbox-img {
-  max-width: 90vw;
-  max-height: 82vh;
+  max-width: 88vw;
+  max-height: 80vh;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
 }
 
 .lightbox-caption {
-  color: #eae8e2;
-  margin-top: 1.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: #ece8dc;
+  margin-top: 1.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 1.5rem;
-  right: 2rem;
-  color: #eae8e2;
+  top: 1.75rem;
+  right: 2.25rem;
+  color: #ece8dc;
   font-size: 2.25rem;
   font-weight: 300;
   cursor: pointer;
   line-height: 1;
   transition: opacity 0.2s ease;
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .lightbox-close:hover {

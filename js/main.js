@@ -33,20 +33,19 @@ if (!PHOTOS.length) {
     card.className = "photo-card";
     card.style.animationDelay = `${index * 0.08}s`;
 
+    const figure = document.createElement("figure");
     const img = document.createElement("img");
     img.src = `photos/${file}`;
     img.alt = caption || file;
     img.loading = "lazy";
-    card.appendChild(img);
+    figure.appendChild(img);
+    card.appendChild(figure);
 
     if (caption) {
-      const overlay = document.createElement("div");
-      overlay.className = "photo-overlay";
       const cap = document.createElement("p");
       cap.className = "photo-caption";
       cap.textContent = caption;
-      overlay.appendChild(cap);
-      card.appendChild(overlay);
+      card.appendChild(cap);
     }
 
     card.addEventListener("click", () => openLightbox(img.src, caption));
