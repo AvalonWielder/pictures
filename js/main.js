@@ -28,9 +28,10 @@ document.addEventListener("keydown", (e) => {
 if (!PHOTOS.length) {
   gallery.innerHTML = '<p class="empty-state">Aucune photo pour le moment. Ajoute des images dans le dossier "photos/" et déclare-les dans js/photos.js.</p>';
 } else {
-  PHOTOS.forEach(({ file, caption }) => {
+  PHOTOS.forEach(({ file, caption }, index) => {
     const card = document.createElement("div");
     card.className = "photo-card";
+    card.style.animationDelay = `${index * 0.08}s`;
 
     const img = document.createElement("img");
     img.src = `photos/${file}`;

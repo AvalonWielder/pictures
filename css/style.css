@@ -1,16 +1,20 @@
 :root {
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #6b6b6b;
-  --accent: #1a1a1a;
+  --bg: #fdfdfc;
+  --text: #1c1c1a;
+  --muted: #8a8781;
+  --accent: #1c1c1a;
+  --border: #1c1c1a14;
+  --card-bg: #f2f1ee;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121212;
-    --text: #f0f0f0;
-    --muted: #a0a0a0;
-    --accent: #f0f0f0;
+    --bg: #111110;
+    --text: #f2f1ee;
+    --muted: #8f8c86;
+    --accent: #f2f1ee;
+    --border: #ffffff14;
+    --card-bg: #1b1b19;
   }
 }
 
@@ -20,36 +24,43 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 .site-header {
   text-align: center;
-  padding: 3rem 1rem 1.5rem;
+  padding: 5.5rem 1.5rem 2.5rem;
 }
 
 .site-header h1 {
   margin: 0;
-  font-size: 2rem;
-  letter-spacing: 0.02em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 3.25rem;
+  letter-spacing: 0.01em;
 }
 
 .subtitle {
   color: var(--muted);
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 main {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: 0 1.5rem 5rem;
 }
 
 .gallery {
   column-count: 3;
-  column-gap: 1rem;
+  column-gap: 1.75rem;
 }
 
 @media (max-width: 900px) {
@@ -58,45 +69,62 @@ main {
 
 @media (max-width: 560px) {
   .gallery { column-count: 1; }
+  .site-header { padding: 3.5rem 1.5rem 2rem; }
+  .site-header h1 { font-size: 2.5rem; }
 }
 
 .photo-card {
   break-inside: avoid;
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
   cursor: pointer;
   overflow: hidden;
-  border-radius: 8px;
-  background: #00000010;
+  border-radius: 3px;
+  background: var(--card-bg);
+  opacity: 0;
+  animation: fade-in 0.6s ease forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .photo-card img {
   width: 100%;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
 .photo-card:hover img {
-  transform: scale(1.03);
+  transform: scale(1.015);
+  filter: brightness(1.03);
 }
 
 .photo-caption {
-  font-size: 0.85rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
   color: var(--muted);
-  padding: 0.4rem 0.2rem 0.2rem;
+  padding: 0.6rem 0.1rem 0.2rem;
 }
 
 .site-footer {
   text-align: center;
   color: var(--muted);
-  padding: 2rem 1rem;
-  font-size: 0.85rem;
+  padding: 2.5rem 1rem 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--border);
+  margin: 0 1.5rem;
 }
 
 .empty-state {
   column-span: all;
   text-align: center;
   color: var(--muted);
-  padding: 3rem 1rem;
+  padding: 4rem 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
 }
 
 /* Lightbox */
@@ -104,7 +132,7 @@ main {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(10, 10, 9, 0.95);
   z-index: 100;
   align-items: center;
   justify-content: center;
@@ -114,26 +142,42 @@ main {
 
 .lightbox.open {
   display: flex;
+  animation: fade-in-lightbox 0.25s ease;
+}
+
+@keyframes fade-in-lightbox {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .lightbox-img {
   max-width: 90vw;
   max-height: 80vh;
-  border-radius: 4px;
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .lightbox-caption {
-  color: #eee;
-  margin-top: 1rem;
-  font-size: 0.95rem;
+  color: #eae8e2;
+  margin-top: 1.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.1rem;
 }
 
 .lightbox-close {
   position: absolute;
   top: 1.5rem;
   right: 2rem;
-  color: #fff;
+  color: #eae8e2;
   font-size: 2.5rem;
+  font-weight: 300;
   cursor: pointer;
   line-height: 1;
+  transition: opacity 0.2s ease;
+  opacity: 0.7;
+}
+
+.lightbox-close:hover {
+  opacity: 1;
 }
