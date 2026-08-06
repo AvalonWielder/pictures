@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleurs & nature — Garden of Avalon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1 class="logo"><a href="../index.html" style="color:inherit;text-decoration:none;">Garden of Avalon</a></h1>
+  <div class="logo-rule"></div>
+  <nav class="site-nav" id="site-nav"></nav>
+</header>
+
+<main>
+  <div class="section-intro">
+    <h2>Fleurs & nature</h2>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Garden of Avalon</p>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightbox-close">&times;</span>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</div>
+
+<script src="../js/photos.js"></script>
+<script>
+  const BASE_PATH = "../";
+  const PAGE_CATEGORY = "fleurs-nature";
+</script>
+<script src="../js/nav.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

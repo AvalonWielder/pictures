@@ -14,9 +14,14 @@
 <header class="site-header">
   <h1 class="logo">Garden of Avalon</h1>
   <div class="logo-rule"></div>
+  <nav class="site-nav" id="site-nav"></nav>
 </header>
 
 <main>
+  <div class="section-intro">
+    <h2>Dernières photos</h2>
+    <p>Les plus récentes, toutes catégories confondues</p>
+  </div>
   <div class="gallery" id="gallery"></div>
 </main>
 
@@ -31,6 +36,11 @@
 </div>
 
 <script src="js/photos.js"></script>
+<script>
+  const BASE_PATH = "";
+  const PAGE_LIMIT = 12;
+</script>
+<script src="js/nav.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
